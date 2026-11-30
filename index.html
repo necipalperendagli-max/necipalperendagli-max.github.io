@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Alperen'in kişisel web sitesi. Oyunlar, müzikler, filmler ve çizgi romanlar üzerine küçük bir internet köşesi.">
+  <meta name="theme-color" content="#f7f7f5">
+  <title>Alperen — Kişisel Site</title>
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --text: #20211f;
+      --muted: #73756f;
+      --line: #e7e8e3;
+      --accent: #526b5b;
+      --accent-soft: #eaf0eb;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #9ab3a1; outline-offset: 3px; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(247,247,245,.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(231,232,227,.85);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 750; letter-spacing: -.04em; font-size: 1.15rem; white-space: nowrap; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: var(--muted); font-size: .91rem; margin-left: auto; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-tools { display: flex; align-items: center; gap: 14px; }
+    .social-links { display: flex; align-items: center; gap: 10px; }
+    .social-link { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--text); transition: .2s ease; }
+    .social-link:hover { color: var(--accent); border-color: #c8d3ca; transform: translateY(-2px); }
+    .social-link svg { width: 19px; height: 19px; display: block; }
+
+    .language-picker { position: relative; display: inline-flex; align-items: center; }
+    .language-picker select {
+      appearance: none; -webkit-appearance: none;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: var(--surface); color: var(--text);
+      padding: 9px 28px 9px 12px; font: inherit; font-size: .82rem;
+      cursor: pointer; max-width: 142px;
+    }
+    .language-picker::after {
+      content: "⌄"; position: absolute; right: 11px; top: 50%;
+      transform: translateY(-58%); color: var(--muted); pointer-events: none;
+    }
+    #google_translate_element { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+    .goog-te-banner-frame, .skiptranslate iframe { display: none !important; }
+    body { top: 0 !important; }
+    .goog-tooltip, .goog-tooltip:hover { display: none !important; }
+    .goog-text-highlight { background: transparent !important; box-shadow: none !important; }
+
+    .menu-btn { display: none; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 8px 12px; color: var(--text); font: inherit; }
+    .hero { padding: 112px 0 94px; }
+    .eyebrow { color: var(--accent); font-size: .78rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { margin: 18px 0 20px; max-width: 800px; font-size: clamp(3.2rem, 8vw, 6.5rem); line-height: .98; letter-spacing: -.075em; font-weight: 750; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .intro { max-width: 610px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.22rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 12px 19px; font-size: .92rem; font-weight: 650; border: 1px solid var(--text); transition: .2s ease; }
+    .btn.primary { background: var(--text); color: white; }
+    .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+    .btn.secondary { border-color: var(--line); background: transparent; }
+    .btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .section { padding: 76px 0; border-top: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 190px 1fr; gap: 28px; margin-bottom: 34px; }
+    .section-label { color: var(--accent); font-size: .78rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; padding-top: 9px; }
+    h2 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.65rem); letter-spacing: -.055em; line-height: 1.12; }
+    .section-copy { max-width: 690px; color: var(--muted); margin: 16px 0 0; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: start; }
+    .about-grid p { margin: 0 0 16px; color: var(--muted); }
+    .note { background: var(--accent-soft); border-radius: 18px; padding: 26px; }
+    .note strong { display: block; margin-bottom: 8px; }
+    .note p { margin: 0; color: #59665d; font-size: .95rem; }
+    .hobby-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .hobby-tile { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; min-height: 138px; transition: transform .2s ease, border-color .2s ease; }
+    .hobby-tile:hover { transform: translateY(-3px); border-color: #c8d3ca; }
+    .hobby-tile .tile-icon { display: block; color: var(--accent); font-size: 1.35rem; margin-bottom: 16px; }
+    .hobby-tile strong { display: block; font-size: 1.04rem; }
+    .hobby-tile span:last-child { color: var(--muted); font-size: .86rem; }
+    .subsection { padding: 64px 0; border-top: 1px solid var(--line); }
+    .subsection:first-of-type { margin-top: 56px; }
+    .subsection-head { margin-bottom: 26px; }
+    .subsection-head h3 { margin: 0; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.04em; }
+    .subsection-head p { max-width: 760px; color: var(--muted); margin: 12px 0 0; }
+    .game-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .game-card { overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; transition: transform .2s ease, border-color .2s ease; }
+    .game-card:hover { transform: translateY(-3px); border-color: #c8d3ca; }
+    .game-card img { display: block; width: 100%; height: 220px; object-fit: cover; background: #e9e9e5; }
+    .game-card-body { padding: 20px 22px 22px; }
+    .game-card h4 { margin: 0 0 8px; font-size: 1.12rem; letter-spacing: -.02em; }
+    .game-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .genre-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .genre { display: inline-flex; border: 1px solid var(--line); background: var(--surface); padding: 10px 16px; border-radius: 999px; color: #555851; font-size: .92rem; }
+    .movie-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 14px; }
+    .movie-card { min-width: 0; }
+    .movie-card img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 12px; background: #e9e9e5; box-shadow: 0 5px 18px rgba(32,33,31,.08); }
+    .movie-card h4 { margin: 11px 0 5px; font-size: .98rem; line-height: 1.3; }
+    .movie-meta { color: var(--muted); font-size: .78rem; line-height: 1.5; overflow-wrap: anywhere; }
+    .movie-meta span { display: block; }
+    .movie-kind { display: inline-block; margin-top: 7px; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 3px 8px; font-size: .7rem; font-weight: 650; }
+    .comic-copy { max-width: 790px; color: var(--muted); }
+    .comic-copy p { margin: 0 0 14px; }
+    footer { padding: 28px 0 38px; color: var(--muted); font-size: .85rem; display: flex; justify-content: space-between; gap: 16px; }
+    @media (max-width: 900px) {
+      .hobby-tiles { grid-template-columns: repeat(2, 1fr); }
+      .movie-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 36px, var(--max)); }
+      .nav { min-height: 66px; gap: 12px; }
+      .menu-btn { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 18px 24px 22px; margin: 0; background: var(--bg); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 14px; }
+      .nav-links.open { display: flex; }
+      .nav-tools { gap: 9px; }
+      .social-links { gap: 7px; }
+      .social-link { width: 35px; height: 35px; }
+      .hero { padding: 82px 0 72px; }
+      .section { padding: 58px 0; }
+      .section-head { grid-template-columns: 1fr; gap: 10px; margin-bottom: 26px; }
+      .about-grid, .game-grid { grid-template-columns: 1fr; gap: 14px; }
+      .game-card img { height: 210px; }
+      .movie-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; }
+      footer { flex-direction: column; }
+    }
+    @media (max-width: 440px) {
+      .hobby-tiles { gap: 10px; }
+      .hobby-tile { padding: 17px; min-height: 125px; }
+      .movie-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav wrap" aria-label="Ana menü">
+      <a class="brand" href="#anasayfa">alperen<span>.</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#hakkimda">Hakkımda</a>
+        <a href="#hobiler">Hobilerim</a>
+      </div>
+      <div class="nav-tools">
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menü</button>
+
+        <label class="language-picker" aria-label="Site dili">
+          <select id="languageSelect" aria-label="Dil seç">
+            <option value="tr">🇹🇷 Türkçe</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="es">🇪🇸 Español</option>
+            <option value="it">🇮🇹 Italiano</option>
+            <option value="ru">🇷🇺 Русский</option>
+            <option value="ja">🇯🇵 日本語</option>
+            <option value="ko">🇰🇷 한국어</option>
+            <option value="zh-CN">🇨🇳 中文</option>
+            <option value="ar">🇸🇦 العربية</option>
+            <option value="pt">🇵🇹 Português</option>
+            <option value="nl">🇳🇱 Nederlands</option>
+            <option value="pl">🇵🇱 Polski</option>
+            <option value="sv">🇸🇪 Svenska</option>
+            <option value="el">🇬🇷 Ελληνικά</option>
+            <option value="no">🇳🇴 Norsk</option>
+          </select>
+        </label>
+        <div class="social-links" aria-label="Sosyal medya bağlantıları">
+          <a class="social-link" href="https://www.instagram.com/necipalperen_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram profilim" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="social-link" href="https://steamcommunity.com/id/necipalperen09/" target="_blank" rel="noopener noreferrer" aria-label="Steam profilim" title="Steam">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.1 2.2a9.8 9.8 0 0 0-9.7 8.3l5.2 2.2a3.2 3.2 0 0 1 1.8-.6h.2l2.3-3.3v-.1a4.1 4.1 0 1 1 4.1 4.1h-.1l-3.3 2.4v.2a3.2 3.2 0 0 1-6.2 1.2l-3.7-1.6a9.8 9.8 0 1 0 9.4-12.8Zm3.9 8.8a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8ZM9.6 17.9a1.8 1.8 0 0 0 1.7-1.3 1.8 1.8 0 0 0-1.1-2.2 1.8 1.8 0 0 0-2.2 1.1l1.2.5a.8.8 0 1 1-.6 1.5l-1.2-.5a1.8 1.8 0 0 0 2.2.9Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div id="google_translate_element" aria-hidden="true"></div>
+  <main id="anasayfa">
+    <section class="hero wrap">
+      <div class="eyebrow">Kişisel web sitesi</div>
+      <h1>Merhaba,<br>ben <em>Alperen.</em></h1>
+      <p class="intro">Burası benim küçük internet köşem. Oyunlar, müzikler, filmler ve çizgi romanlar arasında gezinmeye davetlisin.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#hakkimda">Beni tanı</a>
+        <a class="btn secondary" href="#hobiler">Hobilerimi keşfet</a>
+      </div>
+    </section>
+
+    <section class="section" id="hakkimda">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">01 / Hakkımda</div>
+          <div><h2>Peki, ben kimim?</h2>
+            <p class="section-copy">Kendimden küçük bir kesit.</p>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div>
+            <p>Merhaba! Ben Alperen. 23 yaşındayım ve Aydın'da yaşıyorum.</p>
+            <p>Burası benim küçük internet köşem. Öyle çok büyük bir iddiam yok, sadece kendime ait bir web sitem olsun, arada arkadaşlarıma da hava atayım dedim.</p>
+            <p>Gezmek, oyun oynamak, müzik dinlemek ve bazen hiçbir şey yapmadan vakit geçirmek... Kısacası kendi hâlimde takılıyorum.</p>
+            <p>Siteye hoş geldin, geldiğine göre artık çıkış yok. :)</p>
+          </div>
+          <aside class="note">
+            <strong>Bu köşede neler var?</strong>
+            <p>Sevdiğim oyunlar, dinlediğim müzik türleri, korku-gerilim filmleri ve ilgimi çeken çizgi romanlar. Zamanla yeni şeyler ekleyip burayı güncel tutacağım.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hobiler">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-label">02 / Hobilerim</div>
+          <div><h2>İlgi alanlarıma göz at.</h2>
+            <p class="section-copy">Aşağıdaki başlıklara tıklayarak sevdiğim şeylere göz atabilirsin.</p>
+          </div>
+        </div>
+        <div class="hobby-tiles">
+          <a class="hobby-tile" href="#oyunlar"><span class="tile-icon">▣</span><strong>Oyunlar</strong><span>Favori oyunlarım</span></a>
+          <a class="hobby-tile" href="#muzikler"><span class="tile-icon">♫</span><strong>Müzikler</strong><span>Sevdiğim türler</span></a>
+          <a class="hobby-tile" href="#filmler"><span class="tile-icon">▰</span><strong>Filmler</strong><span>Korku ve gerilim</span></a>
+          <a class="hobby-tile" href="#cizgiromanlar"><span class="tile-icon">▤</span><strong>Çizgi Romanlar</strong><span>Sevdiğim evrenler</span></a>
+        </div>
+
+        <section class="subsection" id="oyunlar">
+          <div class="subsection-head">
+            <h3>Favori Oyunlarım</h3>
+            <p>Steam kütüphanemde 1000'den fazla oyun olsa da burada benim için ayrı bir yere sahip olan birkaç favorimi paylaşıyorum.</p>
+          </div>
+          <div class="game-grid">
+            <article class="game-card">
+              <img src="https://media.rockstargames.com/rockstargames-newsite/uploads/3eb6b8c2557d0bd7cfe980c110fc9deded167a03.jpg" alt="Red Dead Redemption 2 oyun görseli" loading="lazy">
+              <div class="game-card-body"><h4>Red Dead Redemption 2</h4><p>Vahşi Batı atmosferi, etkileyici hikâyesi ve unutulmaz karakterleriyle benim için yeri ayrı olan bir oyun.</p></div>
+            </article>
+            <article class="game-card">
+              <img src="https://a.allegroimg.com/original/1192f9/34fcb6b34255858178adff1a405c/THE-WITCHER-3-WILD-HUNT-STEAM-NOVA-HRA-PLNA-PC-VERZE-PL" alt="The Witcher 3: Wild Hunt oyun görseli" loading="lazy">
+              <div class="game-card-body"><h4>The Witcher 3: Wild Hunt</h4><p>Geniş dünyası, görevleri ve karakterleriyle saatlerce keşfetmekten sıkılmadığım bir RPG.</p></div>
+            </article>
+            <article class="game-card">
+              <img src="https://products.eneba.games/resized-products/e4F2hNGTi5VjMHS29as0dZaQpCPfP6jbQzhPu_GAQ_U_350x200_2x-0.jpeg" alt="Cyberpunk 2077 oyun görseli" loading="lazy">
+              <div class="game-card-body"><h4>Cyberpunk 2077</h4><p>Night City'nin karanlık atmosferi, teknolojisi ve hikâyesiyle beni kendine çeken bir oyun.</p></div>
+            </article>
+            <article class="game-card">
+              <img src="https://img.gamemarket.com.br/general/general-1780592952349-699199548.webp" alt="Dying Light 2 Stay Human oyun görseli" loading="lazy">
+              <div class="game-card-body"><h4>Dying Light 2</h4><p>Açık dünyası, keşif hissi ve hareket özgürlüğüyle beklediğimden çok daha fazla sevdiğim bir oyun.</p></div>
+            </article>
+            <article class="game-card">
+              <img src="https://www.mobygames.com/images/covers/l/692931-visage-xbox-one-front-cover.jpg" alt="Visage oyun görseli" loading="lazy">
+              <div class="game-card-body"><h4>Visage</h4><p>Psikolojik korku atmosferi ve rahatsız edici ortam tasarımıyla şu ana kadar oynadığım en korkunç oyun.</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="subsection" id="muzikler">
+          <div class="subsection-head">
+            <h3>Müzikler</h3>
+            <p>Sevdiğim o kadar çok müzik var ki hepsini buraya eklemeye kalksam bu siteye bir de müzik arşivi bölümü açmamız gerekir. 😄 Şimdilik en sevdiğim müzik türlerini paylaşmakla yetineyim. Zaten buraya müzik ekleyemiyorum, kusura bakmayın!</p>
+          </div>
+          <div class="genre-list" aria-label="Sevdiğim müzik türleri">
+            <span class="genre">Rock</span>
+            <span class="genre">Metal</span>
+            <span class="genre">Alternatif Rock</span>
+            <span class="genre">Rap</span>
+            <span class="genre">Slow</span>
+          </div>
+        </section>
+
+        <section class="subsection" id="filmler">
+          <div class="subsection-head">
+            <h3>Filmler</h3>
+            <p>Korku ve gerilim filmlerine ayrı bir ilgim var. Özellikle insanı geren, huzursuz eden ve sonrasında bile akılda kalan yapımları seviyorum. Favori filmlerimden birkaç örneği aşağıya bırakıyorum.</p>
+          </div>
+          <div class="movie-grid">
+            <article class="movie-card">
+              <img src="https://images.plex.tv/photo?size=large-1280&url=https%3A%2F%2Fmetadata-static.plex.tv%2F1%2Fgracenote%2F17c4fbb26b5bc4c8727ebecc480c536f.jpg" alt="Kötü Ruh (Evil Dead, 2013) film afişi" loading="lazy">
+              <h4>Kötü Ruh</h4><div class="movie-meta"><span>Orijinal adı: Evil Dead</span><span>Yapım yılı: 2013</span></div>
+            </article>
+            <article class="movie-card">
+              <img src="https://cdn11.bigcommerce.com/s-yzgoj/images/stencil/1280x1280/products/2928195/5920367/MOVGI2292__52751.1679571219.jpg?c=2" alt="Anestezi (Awake, 2007) film afişi" loading="lazy">
+              <h4>Anestezi</h4><div class="movie-meta"><span>Orijinal adı: Awake</span><span>Yapım yılı: 2007</span></div>
+            </article>
+            <article class="movie-card">
+              <img src="https://d32qys9a6wm9no.cloudfront.net/images/movies/poster/df/df83971673de5c8e71ca1e2645718dad_500x735.jpg?t=1636102095" alt="Ruhlar Bölgesi (Insidious) film afişi" loading="lazy">
+              <h4>Ruhlar Bölgesi serisi</h4><div class="movie-meta"><span>Orijinal adı: Insidious</span><span>İlk film: 2010</span></div><span class="movie-kind">Film serisi</span>
+            </article>
+            <article class="movie-card">
+              <img src="https://files.pi.fyi/cdn-cgi/image/quality%3D70%2Cformat%3Dwebp/users/clug4jj9z01p7aqeihg33xl30/images/xueka8u73naterhlamx7ef8t/original.jpg" alt="The Autopsy of Jane Doe film afişi" loading="lazy">
+              <h4>The Autopsy of Jane Doe</h4><div class="movie-meta"><span>Orijinal adı: The Autopsy of Jane Doe</span><span>Yapım yılı: 2016</span></div>
+            </article>
+            <article class="movie-card">
+              <img src="https://m.media-amazon.com/images/M/MV5BYzE0MjQwN2EtM2VhMS00YTA1LWEzNTYtNGZjMGYzNmMwMTlkXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg" alt="Testere (Saw) film afişi" loading="lazy">
+              <h4>Testere serisi</h4><div class="movie-meta"><span>Orijinal adı: Saw</span><span>İlk film: 2004</span></div><span class="movie-kind">Film serisi</span>
+            </article>
+            <article class="movie-card">
+              <img src="https://pixeldemonmg.co.uk/cdn/shop/files/the-purge_3da3992c-gigapixel-standard-width-3508px_b68f8412-3455-40f8-8f05-2ca408d3d9e2.jpg?v=1713484634&width=1214" alt="Arınma Gecesi (The Purge, 2013) film afişi" loading="lazy">
+              <h4>Arınma Gecesi</h4><div class="movie-meta"><span>Orijinal adı: The Purge</span><span>Yapım yılı: 2013</span></div>
+            </article>
+            <article class="movie-card">
+              <img src="https://www.ecartelera.com.mx/carteles/1600/1664/001_m.jpg" alt="REC (2007) film afişi" loading="lazy">
+              <h4>REC</h4><div class="movie-meta"><span>Orijinal adı: [REC]</span><span>Yapım yılı: 2007</span></div>
+            </article>
+            <article class="movie-card">
+              <img src="https://posters.onesheet.org/posters/modern/2013/the-conjuring-2013-us-theatrical.jpg" alt="Korku Seansı (The Conjuring, 2013) film afişi" loading="lazy">
+              <h4>Korku Seansı</h4><div class="movie-meta"><span>Orijinal adı: The Conjuring</span><span>Yapım yılı: 2013</span></div>
+            </article>
+            <article class="movie-card">
+              <img src="https://articlesofhorror.com/wp-content/uploads/2017/02/The-Exorcism-of-Emily-Rose-movie-poster.jpg" alt="Şeytan Çarpması (The Exorcism of Emily Rose, 2005) film afişi" loading="lazy">
+              <h4>Şeytan Çarpması</h4><div class="movie-meta"><span>Orijinal adı: The Exorcism of Emily Rose</span><span>Yapım yılı: 2005</span></div>
+            </article>
+            <article class="movie-card">
+              <img src="https://m.media-amazon.com/images/M/MV5BNzk2Yjc1NDctZTQzZC00ODc1LWFiODQtMzdkZDBjMWFiODE5XkEyXkFqcGc%40._V1_.jpg" alt="Annabelle (2014) film afişi" loading="lazy">
+              <h4>Annabelle</h4><div class="movie-meta"><span>Orijinal adı: Annabelle</span><span>Yapım yılı: 2014</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="subsection" id="cizgiromanlar">
+          <div class="subsection-head">
+            <h3>Çizgi Romanlar</h3>
+          </div>
+          <div class="comic-copy">
+            <p>Çizgi roman okumayı seviyorum. Özellikle <strong>DC evreni</strong>, Batman ve Joker'in hikâyeleri ilgimi çekiyor. Bunun yanında The Witcher çizgi romanlarını ve Stephen King'in eserlerinden uyarlanan çizgi romanları da seviyorum.</p>
+            <p>Okuduğum çok sayıda çizgi roman var ancak hepsinin isimlerini tek tek hatırlamıyorum. Bu bölümü zamanla güncelleyerek yeni çizgi romanlar ve favorilerimi eklemeye devam edeceğim. Şimdilik bu listeyle başlayalım! :)</p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> Alperen. Tüm hakları saklıdır.</span>
+    <a href="#anasayfa">Başa dön ↑</a>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'tr',
+        includedLanguages: 'en,de,fr,es,it,ru,ja,ko,zh-CN,ar,pt,nl,pl,sv,el,no',
+        autoDisplay: false
+      }, 'google_translate_element');
+    }
+
+    const languageSelect = document.getElementById('languageSelect');
+    languageSelect.addEventListener('change', () => {
+      const targetLanguage = languageSelect.value;
+      const combo = document.querySelector('.goog-te-combo');
+      if (!combo) {
+        languageSelect.value = 'tr';
+        return;
+      }
+      combo.value = targetLanguage;
+      combo.dispatchEvent(new Event('change'));
+      try { localStorage.setItem('alperenSiteLanguage', targetLanguage); } catch (e) {}
+    });
+
+    window.addEventListener('load', () => {
+      let savedLanguage = 'tr';
+      try { savedLanguage = localStorage.getItem('alperenSiteLanguage') || 'tr'; } catch (e) {}
+      if (savedLanguage !== 'tr') {
+        const waitForTranslator = setInterval(() => {
+          const combo = document.querySelector('.goog-te-combo');
+          if (combo) {
+            clearInterval(waitForTranslator);
+            languageSelect.value = savedLanguage;
+            combo.value = savedLanguage;
+            combo.dispatchEvent(new Event('change'));
+          }
+        }, 300);
+        setTimeout(() => clearInterval(waitForTranslator), 10000);
+      }
+    });
+
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
