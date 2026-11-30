@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Alperen'in kişisel web sitesi. Oyunlar, müzikler, filmler ve çizgi romanlar üzerine küçük bir internet köşesi.">
-  <meta name="theme-color" content="#f7f7f5">
+  <meta name="theme-color" content="#f7f7f5" id="themeColorMeta">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23526b5b%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-size=%2738%27 font-family=%27Arial,sans-serif%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3Ea.%3C/text%3E%3C/svg%3E">
   <title>Alperen — Kişisel Site</title>
   <style>
     :root {
@@ -15,8 +16,10 @@
       --line: #e7e8e3;
       --accent: #526b5b;
       --accent-soft: #eaf0eb;
+      --note-text: #59665d;
       --max: 1080px;
     }
+    html[data-theme="dark"] { color-scheme: dark; --bg:#171916; --surface:#222620; --text:#edf0eb; --muted:#a5aca2; --line:#343b33; --accent:#a5c1aa; --accent-soft:#29352c; --note-text:#c3d0c4; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body {
@@ -32,8 +35,8 @@
     .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
     header {
       position: sticky; top: 0; z-index: 10;
-      background: rgba(247,247,245,.92); backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(231,232,227,.85);
+      background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
     .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { font-weight: 750; letter-spacing: -.04em; font-size: 1.15rem; white-space: nowrap; }
@@ -41,6 +44,9 @@
     .nav-links { display: flex; align-items: center; gap: 26px; color: var(--muted); font-size: .91rem; margin-left: auto; }
     .nav-links a:hover { color: var(--text); }
     .nav-tools { display: flex; align-items: center; gap: 14px; }
+    .tool-btn { min-height:38px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--text); padding:8px 11px; font:inherit; font-size:.82rem; cursor:pointer; white-space:nowrap; }
+    .tool-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .clock-strip { color:var(--muted); font-size:.78rem; text-align:right; white-space:nowrap; margin-top:5px; font-variant-numeric:tabular-nums; }
     .language-select { border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); padding: 9px 12px; font: inherit; font-size: .84rem; cursor: pointer; max-width: 145px; }
     .social-links { display: flex; align-items: center; gap: 10px; }
     .social-link { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--text); transition: .2s ease; }
@@ -67,7 +73,7 @@
     .about-grid p { margin: 0 0 16px; color: var(--muted); }
     .note { background: var(--accent-soft); border-radius: 18px; padding: 26px; }
     .note strong { display: block; margin-bottom: 8px; }
-    .note p { margin: 0; color: #59665d; font-size: .95rem; }
+    .note p { margin: 0; color: var(--note-text); font-size: .95rem; }
     .hobby-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .hobby-tile { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; min-height: 138px; transition: transform .2s ease, border-color .2s ease; }
     .hobby-tile:hover { transform: translateY(-3px); border-color: #c8d3ca; }
@@ -98,6 +104,12 @@
     .comic-copy { max-width: 790px; color: var(--muted); }
     .comic-copy p { margin: 0 0 14px; }
     footer { padding: 28px 0 38px; color: var(--muted); font-size: .85rem; display: flex; justify-content: space-between; gap: 16px; }
+    .footer-extra { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+    .visitor-counter { display:flex; align-items:center; gap:8px; }
+    .visitor-counter strong { color:var(--accent); font-variant-numeric:tabular-nums; letter-spacing:.04em; }
+    .counter-note { font-size:.75rem; opacity:.8; }
+    .message-link { color:var(--accent); font-weight:650; }
+    .message-link:hover { text-decoration:underline; }
     @media (max-width: 900px) {
       .hobby-tiles { grid-template-columns: repeat(2, 1fr); }
       .movie-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -108,7 +120,9 @@
       .menu-btn { display: inline-flex; }
       .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 18px 24px 22px; margin: 0; background: var(--bg); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 14px; }
       .nav-links.open { display: flex; }
-      .nav-tools { gap: 9px; }
+      .nav-tools { gap: 7px; }
+      .tool-btn { min-height:35px; padding:7px 9px; font-size:.75rem; }
+      .clock-strip { display:none; }
       .language-select { max-width: 112px; padding: 8px 9px; font-size: .78rem; }
       .social-links { gap: 7px; }
       .social-link { width: 35px; height: 35px; }
@@ -160,6 +174,7 @@
           <option value="no">🇳🇴 Norsk</option>
         </select>
         <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menü</button>
+        <button class="tool-btn" id="themeToggle" type="button" aria-label="Temayı değiştir" title="Karanlık / aydınlık tema">☾</button>
         <div class="social-links" aria-label="Sosyal medya bağlantıları">
           <a class="social-link" href="https://www.instagram.com/necipalperen_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram profilim" title="Instagram">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
@@ -170,6 +185,7 @@
         </div>
       </div>
     </nav>
+    <div class="wrap clock-strip" id="localClock" aria-live="off"></div>
   </header>
 
   <main id="anasayfa">
@@ -328,7 +344,11 @@
 
   <footer class="wrap">
     <span>© <span id="year"></span> © 2026 Alperen. Siteyi ben yaptım, hataları da bana ait.</span>
-    <a href="#anasayfa">Başa dön ↑</a>
+    <div class="footer-extra">
+      <div class="visitor-counter" aria-label="Ziyaretçi sayısı"><span data-i18n="Sayaç">Ziyaretçi sayısı</span> <strong>99.999</strong> <span class="counter-note" data-i18n="(Şaka amaçlı sabit sayaç)">(Şaka amaçlı sabit sayaç)</span></div>
+      <a class="message-link" href="https://ig.me/m/necipalperen_" target="_blank" rel="noopener noreferrer" data-i18n="Bana mesaj gönder">Bana mesaj gönder ↗</a>
+      <a href="#anasayfa">Başa dön ↑</a>
+    </div>
   </footer>
   <script>
     const menuBtn = document.getElementById('menuBtn');
@@ -367,6 +387,64 @@
       const savedLanguage = localStorage.getItem('alperen-site-language');
       if (savedLanguage && languageSelect.querySelector(`option[value="${savedLanguage}"]`)) applyLanguage(savedLanguage);
     } catch (error) {}
+
+    const extraLabels = {
+      tr:{"Sayaç":"Ziyaretçi sayısı","(Şaka amaçlı sabit sayaç)":"(Şaka amaçlı sabit sayaç)","Bana mesaj gönder":"Bana mesaj gönder ↗"},
+      en:{"Sayaç":"Visitors","(Şaka amaçlı sabit sayaç)":"(A fixed joke counter)","Bana mesaj gönder":"Send me a message ↗"},
+      de:{"Sayaç":"Besucher","(Şaka amaçlı sabit sayaç)":"(Fester Scherz-Zähler)","Bana mesaj gönder":"Schreib mir eine Nachricht ↗"},
+      fr:{"Sayaç":"Visiteurs","(Şaka amaçlı sabit sayaç)":"(Compteur humoristique fixe)","Bana mesaj gönder":"Envoyez-moi un message ↗"},
+      es:{"Sayaç":"Visitas","(Şaka amaçlı sabit sayaç)":"(Contador fijo de broma)","Bana mesaj gönder":"Envíame un mensaje ↗"},
+      it:{"Sayaç":"Visitatori","(Şaka amaçlı sabit sayaç)":"(Contatore scherzoso fisso)","Bana mesaj gönder":"Mandami un messaggio ↗"},
+      ru:{"Sayaç":"Посетители","(Şaka amaçlı sabit sayaç)":"(Шуточный фиксированный счётчик)","Bana mesaj gönder":"Написать мне ↗"},
+      ja:{"Sayaç":"訪問者数","(Şaka amaçlı sabit sayaç)":"(冗談の固定カウンター)","Bana mesaj gönder":"メッセージを送る ↗"},
+      ko:{"Sayaç":"방문자 수","(Şaka amaçlı sabit sayaç)":"(장난용 고정 카운터)","Bana mesaj gönder":"메시지 보내기 ↗"},
+      "zh-CN":{"Sayaç":"访客数","(Şaka amaçlı sabit sayaç)":"（固定的玩笑计数器）","Bana mesaj gönder":"给我发消息 ↗"},
+      ar:{"Sayaç":"الزوار","(Şaka amaçlı sabit sayaç)":"(عداد ثابت للمزاح)","Bana mesaj gönder":"أرسل لي رسالة ↗"},
+      pt:{"Sayaç":"Visitantes","(Şaka amaçlı sabit sayaç)":"(Contador fixo de brincadeira)","Bana mesaj gönder":"Envia-me uma mensagem ↗"},
+      nl:{"Sayaç":"Bezoekers","(Şaka amaçlı sabit sayaç)":"(Vaste grapjesteller)","Bana mesaj gönder":"Stuur me een bericht ↗"},
+      pl:{"Sayaç":"Odwiedzający","(Şaka amaçlı sabit sayaç)":"(Stały licznik żartobliwy)","Bana mesaj gönder":"Napisz do mnie ↗"},
+      sv:{"Sayaç":"Besökare","(Şaka amaçlı sabit sayaç)":"(Fast skämträknare)","Bana mesaj gönder":"Skicka ett meddelande ↗"},
+      el:{"Sayaç":"Επισκέπτες","(Şaka amaçlı sabit sayaç)":"(Σταθερός μετρητής για αστείο)","Bana mesaj gönder":"Στείλε μου μήνυμα ↗"},
+      no:{"Sayaç":"Besøkende","(Şaka amaçlı sabit sayaç)":"(Fast spøkefull teller)","Bana mesaj gönder":"Send meg en melding ↗"}
+    };
+    const originalExtraLabels = new Map();
+    function applyExtraLabels(language) {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (!originalExtraLabels.has(el)) originalExtraLabels.set(el, el.textContent);
+        const key = originalExtraLabels.get(el);
+        el.textContent = (extraLabels[language] && extraLabels[language][key]) || key;
+      });
+    }
+    const originalApplyLanguage = applyLanguage;
+    applyLanguage = function(language) { originalApplyLanguage(language); applyExtraLabels(language); };
+    applyExtraLabels(languageSelect.value || 'tr');
+
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      themeToggle.textContent = theme === 'dark' ? '☀' : '☾';
+      themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Aydınlık temaya geç' : 'Karanlık temaya geç');
+      document.getElementById('themeColorMeta').content = theme === 'dark' ? '#171916' : '#f7f7f5';
+      try { localStorage.setItem('alperen-site-theme', theme); } catch (error) {}
+    }
+    let savedTheme = 'light';
+    try { savedTheme = localStorage.getItem('alperen-site-theme') || 'light'; } catch (error) {}
+    setTheme(savedTheme === 'dark' ? 'dark' : 'light');
+    themeToggle.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+    const clock = document.getElementById('localClock');
+    const clockLocales = {'tr':'tr-TR','en':'en-GB','de':'de-DE','fr':'fr-FR','es':'es-ES','it':'it-IT','ru':'ru-RU','ja':'ja-JP','ko':'ko-KR','zh-CN':'zh-CN','ar':'ar','pt':'pt-PT','nl':'nl-NL','pl':'pl-PL','sv':'sv-SE','el':'el-GR','no':'nb-NO'};
+    function updateClock() {
+      const locale = clockLocales[languageSelect.value] || navigator.language || 'en';
+      const now = new Date();
+      const date = new Intl.DateTimeFormat(locale, {dateStyle:'full'}).format(now);
+      const time = new Intl.DateTimeFormat(locale, {hour:'2-digit', minute:'2-digit', second:'2-digit'}).format(now);
+      clock.textContent = date + ' · ' + time;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+    languageSelect.addEventListener('change', updateClock);
 
   </script>
 </body>
