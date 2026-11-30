@@ -92,6 +92,20 @@
     .game-card-body { padding: 20px 22px 22px; }
     .game-card h4 { margin: 0 0 8px; font-size: 1.12rem; letter-spacing: -.02em; }
     .game-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+    .steam-shortcuts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:24px; }
+    .steam-shortcut { min-height:118px; display:flex; align-items:center; gap:18px; padding:22px 24px; border:1px solid var(--line); border-radius:18px; background:var(--surface); transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+    .steam-shortcut:hover { transform:translateY(-3px); border-color:var(--accent); box-shadow:0 10px 28px rgba(32,33,31,.07); }
+    .shortcut-art { width:64px; height:64px; flex:0 0 64px; display:grid; place-items:center; border-radius:16px; }
+    .shortcut-art.steam-art { background:#171a21; color:#fff; }
+    .shortcut-art.review-art { background:linear-gradient(145deg,#30243e,#59436c); color:#eadbff; }
+    .shortcut-art svg { width:36px; height:36px; display:block; }
+    .shortcut-copy { min-width:0; }
+    .shortcut-copy strong { display:block; font-size:1.05rem; letter-spacing:-.02em; }
+    .shortcut-copy span { display:block; margin-top:5px; color:var(--muted); font-size:.88rem; line-height:1.45; }
+    .shortcut-arrow { margin-left:auto; color:var(--muted); font-size:1.25rem; flex:0 0 auto; }
+    @media (max-width:720px) { .steam-shortcuts { grid-template-columns:1fr; gap:12px; } .steam-shortcut { min-height:104px; padding:18px; } }
+
     .genre-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
     .genre { display: inline-flex; border: 1px solid var(--line); background: var(--surface); padding: 10px 16px; border-radius: 999px; color: #555851; font-size: .92rem; }
     .movie-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 14px; }
@@ -264,6 +278,22 @@
               <div class="game-card-body"><h4>Visage</h4><p>Psikolojik korku atmosferi ve rahatsız edici ortam tasarımıyla şu ana kadar oynadığım en korkunç oyun.</p></div>
             </article>
           </div>
+          <div class="steam-shortcuts" aria-label="Steam bağlantıları">
+            <a class="steam-shortcut" href="https://steamcommunity.com/id/necipalperen09/games/" target="_blank" rel="noopener noreferrer">
+              <span class="shortcut-art steam-art" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="21" r="14" stroke="currentColor" stroke-width="6"/><circle cx="42" cy="21" r="5" fill="currentColor"/><path d="M29 29 17 41m-2-2a9 9 0 1 0 8 13l5-5-8-8-5 0Z" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="m23 34 8 8" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+              </span>
+              <span class="shortcut-copy"><strong data-i18n="Tüm Oyun Kütüphanem">Tüm Oyun Kütüphanem</strong><span data-i18n="Steam kütüphanemdeki tüm oyunlara göz at.">Steam kütüphanemdeki tüm oyunlara göz at.</span></span>
+              <span class="shortcut-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="steam-shortcut" href="https://steamcommunity.com/id/necipalperen09/recommended/" target="_blank" rel="noopener noreferrer">
+              <span class="shortcut-art review-art" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 13.5A5.5 5.5 0 0 1 17.5 8h29a5.5 5.5 0 0 1 5.5 5.5v27a5.5 5.5 0 0 1-5.5 5.5H29L16 56V46.5a5.5 5.5 0 0 1-4-5.3v-27.7Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="m32 17 3.5 7 7.7 1.1-5.6 5.4 1.3 7.6-6.9-3.6-6.9 3.6 1.3-7.6-5.6-5.4 7.7-1.1L32 17Z" fill="currentColor"/></svg>
+              </span>
+              <span class="shortcut-copy"><strong data-i18n="Oyun İncelemelerim">Oyun İncelemelerim</strong><span data-i18n="Oyunlar hakkında yazdığım değerlendirmeleri oku.">Oyunlar hakkında yazdığım değerlendirmeleri oku.</span></span>
+              <span class="shortcut-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
         </section>
 
         <section class="subsection" id="muzikler">
@@ -389,23 +419,23 @@
     } catch (error) {}
 
     const extraLabels = {
-      tr:{"Sayaç":"Ziyaretçi sayısı","(Şaka amaçlı sabit sayaç)":"(Şaka amaçlı sabit sayaç)","Bana mesaj gönder":"Bana mesaj gönder ↗"},
-      en:{"Sayaç":"Visitors","(Şaka amaçlı sabit sayaç)":"(A fixed joke counter)","Bana mesaj gönder":"Send me a message ↗"},
-      de:{"Sayaç":"Besucher","(Şaka amaçlı sabit sayaç)":"(Fester Scherz-Zähler)","Bana mesaj gönder":"Schreib mir eine Nachricht ↗"},
-      fr:{"Sayaç":"Visiteurs","(Şaka amaçlı sabit sayaç)":"(Compteur humoristique fixe)","Bana mesaj gönder":"Envoyez-moi un message ↗"},
-      es:{"Sayaç":"Visitas","(Şaka amaçlı sabit sayaç)":"(Contador fijo de broma)","Bana mesaj gönder":"Envíame un mensaje ↗"},
-      it:{"Sayaç":"Visitatori","(Şaka amaçlı sabit sayaç)":"(Contatore scherzoso fisso)","Bana mesaj gönder":"Mandami un messaggio ↗"},
-      ru:{"Sayaç":"Посетители","(Şaka amaçlı sabit sayaç)":"(Шуточный фиксированный счётчик)","Bana mesaj gönder":"Написать мне ↗"},
-      ja:{"Sayaç":"訪問者数","(Şaka amaçlı sabit sayaç)":"(冗談の固定カウンター)","Bana mesaj gönder":"メッセージを送る ↗"},
-      ko:{"Sayaç":"방문자 수","(Şaka amaçlı sabit sayaç)":"(장난용 고정 카운터)","Bana mesaj gönder":"메시지 보내기 ↗"},
-      "zh-CN":{"Sayaç":"访客数","(Şaka amaçlı sabit sayaç)":"（固定的玩笑计数器）","Bana mesaj gönder":"给我发消息 ↗"},
-      ar:{"Sayaç":"الزوار","(Şaka amaçlı sabit sayaç)":"(عداد ثابت للمزاح)","Bana mesaj gönder":"أرسل لي رسالة ↗"},
-      pt:{"Sayaç":"Visitantes","(Şaka amaçlı sabit sayaç)":"(Contador fixo de brincadeira)","Bana mesaj gönder":"Envia-me uma mensagem ↗"},
-      nl:{"Sayaç":"Bezoekers","(Şaka amaçlı sabit sayaç)":"(Vaste grapjesteller)","Bana mesaj gönder":"Stuur me een bericht ↗"},
-      pl:{"Sayaç":"Odwiedzający","(Şaka amaçlı sabit sayaç)":"(Stały licznik żartobliwy)","Bana mesaj gönder":"Napisz do mnie ↗"},
-      sv:{"Sayaç":"Besökare","(Şaka amaçlı sabit sayaç)":"(Fast skämträknare)","Bana mesaj gönder":"Skicka ett meddelande ↗"},
-      el:{"Sayaç":"Επισκέπτες","(Şaka amaçlı sabit sayaç)":"(Σταθερός μετρητής για αστείο)","Bana mesaj gönder":"Στείλε μου μήνυμα ↗"},
-      no:{"Sayaç":"Besøkende","(Şaka amaçlı sabit sayaç)":"(Fast spøkefull teller)","Bana mesaj gönder":"Send meg en melding ↗"}
+      tr:{"Tüm Oyun Kütüphanem":"Tüm Oyun Kütüphanem","Steam kütüphanemdeki tüm oyunlara göz at.":"Steam kütüphanemdeki tüm oyunlara göz at.","Oyun İncelemelerim":"Oyun İncelemelerim","Oyunlar hakkında yazdığım değerlendirmeleri oku.":"Oyunlar hakkında yazdığım değerlendirmeleri oku.","Sayaç":"Ziyaretçi sayısı","(Şaka amaçlı sabit sayaç)":"(Şaka amaçlı sabit sayaç)","Bana mesaj gönder":"Bana mesaj gönder ↗"},
+      en:{"Tüm Oyun Kütüphanem":"My Entire Game Library","Steam kütüphanemdeki tüm oyunlara göz at.":"Explore all the games in my Steam library.","Oyun İncelemelerim":"My Game Reviews","Oyunlar hakkında yazdığım değerlendirmeleri oku.":"Read my thoughts and reviews about games.","Sayaç":"Visitors","(Şaka amaçlı sabit sayaç)":"(A fixed joke counter)","Bana mesaj gönder":"Send me a message ↗"},
+      de:{"Tüm Oyun Kütüphanem":"Meine gesamte Spielebibliothek","Steam kütüphanemdeki tüm oyunlara göz at.":"Entdecke alle Spiele in meiner Steam-Bibliothek.","Oyun İncelemelerim":"Meine Spielerezensionen","Oyunlar hakkında yazdığım değerlendirmeleri oku.":"Lies meine Bewertungen und Rezensionen zu Spielen.","Sayaç":"Besucher","(Şaka amaçlı sabit sayaç)":"(Fester Scherz-Zähler)","Bana mesaj gönder":"Schreib mir eine Nachricht ↗"},
+      fr:{"Tüm Oyun Kütüphanem":"Toute ma bibliothèque de jeux","Steam kütüphanemdeki tüm oyunlara göz at.":"Découvre tous les jeux de ma bibliothèque Steam.","Oyun İncelemelerim":"Mes critiques de jeux","Oyunlar hakkında yazdığım değerlendirmeleri oku.":"Lis mes avis et critiques sur les jeux.","Sayaç":"Visiteurs","(Şaka amaçlı sabit sayaç)":"(Compteur humoristique fixe)","Bana mesaj gönder":"Envoyez-moi un message ↗"},
+      es:{"Tüm Oyun Kütüphanem":"Toda mi biblioteca de juegos","Steam kütüphanemdeki tüm oyunlara göz at.":"Explora todos los juegos de mi biblioteca de Steam.","Oyun İncelemelerim":"Mis reseñas de juegos","Oyunlar hakkında yazdığım değerlendirmeleri oku.":"Lee mis opiniones y reseñas sobre videojuegos.","Sayaç":"Visitas","(Şaka amaçlı sabit sayaç)":"(Contador fijo de broma)","Bana mesaj gönder":"Envíame un mensaje ↗"},
+      it:{"Tüm Oyun Kütüphanem":"Tutta la mia libreria","Steam kütüphanemdeki tüm oyunlara göz at.":"Esplora tutti i giochi della mia libreria Steam.","Oyun İncelemelerim":"Le mie recensioni","Oyunlar hakkında yazdığım değerlendirmeleri oku.":"Leggi le mie opinioni e recensioni sui giochi.","Sayaç":"Visitatori","(Şaka amaçlı sabit sayaç)":"(Contatore scherzoso fisso)","Bana mesaj gönder":"Mandami un messaggio ↗"},
+      ru:{"Tüm Oyun Kütüphanem":"Вся моя игровая библиотека","Steam kütüphanemdeki tüm oyunlara göz at.":"Посмотри все игры в моей библиотеке Steam.","Oyun İncelemelerim":"Мои обзоры игр","Oyunlar hakkında yazdığım değerlendirmeleri oku.":"Читай мои отзывы и обзоры игр.","Sayaç":"Посетители","(Şaka amaçlı sabit sayaç)":"(Шуточный фиксированный счётчик)","Bana mesaj gönder":"Написать мне ↗"},
+      ja:{"Tüm Oyun Kütüphanem":"ゲームライブラリ","Steam kütüphanemdeki tüm oyunlara göz at.":"Steamライブラリにあるすべてのゲームを見る。","Oyun İncelemelerim":"ゲームレビュー","Oyunlar hakkında yazdığım değerlendirmeleri oku.":"ゲームについて書いたレビューを読む。","Sayaç":"訪問者数","(Şaka amaçlı sabit sayaç)":"(冗談の固定カウンター)","Bana mesaj gönder":"メッセージを送る ↗"},
+      ko:{"Tüm Oyun Kütüphanem":"전체 게임 라이브러리","Steam kütüphanemdeki tüm oyunlara göz at.":"내 Steam 라이브러리에 있는 모든 게임을 살펴보세요.","Oyun İncelemelerim":"내 게임 리뷰","Oyunlar hakkında yazdığım değerlendirmeleri oku.":"게임에 관해 작성한 리뷰를 읽어보세요.","Sayaç":"방문자 수","(Şaka amaçlı sabit sayaç)":"(장난용 고정 카운터)","Bana mesaj gönder":"메시지 보내기 ↗"},
+      "zh-CN":{"Tüm Oyun Kütüphanem":"我的完整游戏库","Steam kütüphanemdeki tüm oyunlara göz at.":"浏览我的 Steam 游戏库中的所有游戏。","Oyun İncelemelerim":"我的游戏评测","Oyunlar hakkında yazdığım değerlendirmeleri oku.":"阅读我撰写的游戏评价与评测。","Sayaç":"访客数","(Şaka amaçlı sabit sayaç)":"（固定的玩笑计数器）","Bana mesaj gönder":"给我发消息 ↗"},
+      ar:{"Tüm Oyun Kütüphanem":"مكتبة ألعابي كاملة","Steam kütüphanemdeki tüm oyunlara göz at.":"تصفح جميع الألعاب في مكتبة Steam الخاصة بي.","Oyun İncelemelerim":"مراجعاتي للألعاب","Oyunlar hakkında yazdığım değerlendirmeleri oku.":"اقرأ آرائي ومراجعاتي حول الألعاب.","Sayaç":"الزوار","(Şaka amaçlı sabit sayaç)":"(عداد ثابت للمزاح)","Bana mesaj gönder":"أرسل لي رسالة ↗"},
+      pt:{"Tüm Oyun Kütüphanem":"Toda a minha biblioteca de jogos","Steam kütüphanemdeki tüm oyunlara göz at.":"Explora todos os jogos da minha biblioteca Steam.","Oyun İncelemelerim":"As minhas análises de jogos","Oyunlar hakkında yazdığım değerlendirmeleri oku.":"Lê as minhas opiniões e análises sobre jogos.","Sayaç":"Visitantes","(Şaka amaçlı sabit sayaç)":"(Contador fixo de brincadeira)","Bana mesaj gönder":"Envia-me uma mensagem ↗"},
+      nl:{"Tüm Oyun Kütüphanem":"Mijn volledige gamebibliotheek","Steam kütüphanemdeki tüm oyunlara göz at.":"Bekijk alle games in mijn Steam-bibliotheek.","Oyun İncelemelerim":"Mijn gamereviews","Oyunlar hakkında yazdığım değerlendirmeleri oku.":"Lees mijn meningen en recensies over games.","Sayaç":"Bezoekers","(Şaka amaçlı sabit sayaç)":"(Vaste grapjesteller)","Bana mesaj gönder":"Stuur me een bericht ↗"},
+      pl:{"Tüm Oyun Kütüphanem":"Cała moja biblioteka gier","Steam kütüphanemdeki tüm oyunlara göz at.":"Zobacz wszystkie gry z mojej biblioteki Steam.","Oyun İncelemelerim":"Moje recenzje gier","Oyunlar hakkında yazdığım değerlendirmeleri oku.":"Przeczytaj moje opinie i recenzje gier.","Sayaç":"Odwiedzający","(Şaka amaçlı sabit sayaç)":"(Stały licznik żartobliwy)","Bana mesaj gönder":"Napisz do mnie ↗"},
+      sv:{"Tüm Oyun Kütüphanem":"Hela mitt spelbibliotek","Steam kütüphanemdeki tüm oyunlara göz at.":"Utforska alla spel i mitt Steam-bibliotek.","Oyun İncelemelerim":"Mina spelrecensioner","Oyunlar hakkında yazdığım değerlendirmeleri oku.":"Läs mina tankar och recensioner om spel.","Sayaç":"Besökare","(Şaka amaçlı sabit sayaç)":"(Fast skämträknare)","Bana mesaj gönder":"Skicka ett meddelande ↗"},
+      el:{"Tüm Oyun Kütüphanem":"Ολόκληρη η βιβλιοθήκη παιχνιδιών μου","Steam kütüphanemdeki tüm oyunlara göz at.":"Δες όλα τα παιχνίδια της βιβλιοθήκης μου στο Steam.","Oyun İncelemelerim":"Οι κριτικές παιχνιδιών μου","Oyunlar hakkında yazdığım değerlendirmeleri oku.":"Διάβασε τις απόψεις και τις κριτικές μου για παιχνίδια.","Sayaç":"Επισκέπτες","(Şaka amaçlı sabit sayaç)":"(Σταθερός μετρητής για αστείο)","Bana mesaj gönder":"Στείλε μου μήνυμα ↗"},
+      no:{"Tüm Oyun Kütüphanem":"Hele spillbiblioteket mitt","Steam kütüphanemdeki tüm oyunlara göz at.":"Utforsk alle spillene i Steam-biblioteket mitt.","Oyun İncelemelerim":"Spillanmeldelsene mine","Oyunlar hakkında yazdığım değerlendirmeleri oku.":"Les meningene og anmeldelsene mine om spill.","Sayaç":"Besøkende","(Şaka amaçlı sabit sayaç)":"(Fast spøkefull teller)","Bana mesaj gönder":"Send meg en melding ↗"}
     };
     const originalExtraLabels = new Map();
     function applyExtraLabels(language) {
